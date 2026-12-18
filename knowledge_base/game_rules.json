@@ -1,0 +1,12 @@
+{
+  "title": "Game rules and features",
+  "entries": [
+    {"id": "journey", "keywords": ["how", "play", "work", "steps", "game", "rules", "what", "do", "next"], "text": "The journey: 1) enter a nickname, 2) meet Santa, 3) dress up a character in the workshop, 4) chat with the elf (optional), 5) press 'Finish My Character', 6) an AI-written identity is revealed, 7) a personal Secret Santa message from the gift-giver appears."},
+    {"id": "controls", "keywords": ["reset", "random", "randomize", "finish", "button", "controls", "undo", "start over"], "text": "Controls: pick an item to wear it (tap it again to remove it), switch categories with the tabs, 'Reset' clears the outfit, 'Random' picks a surprise outfit, 'Finish My Character' locks the outfit and starts the reveal."},
+    {"id": "layers", "keywords": ["layers", "mix", "combine", "stack", "multiple", "several", "accessories"], "text": "Each category is its own layer, so items can be mixed freely. One item each for headwear, clothing, footwear and background. Accessories can be stacked (glasses and sunglasses replace each other)."},
+    {"id": "reveal", "keywords": ["reveal", "profile", "chaos", "rating", "name", "title", "ability", "destiny", "finish"], "text": "After finishing, the AI writes a character name, title, personality, description, special ability, Christmas destiny and a Chaos Rating from 0 to 100. The AI only writes the text; it never changes the artwork or the outfit."},
+    {"id": "greeting", "keywords": ["message", "greeting", "secret", "santa", "card", "letter", "final", "gift", "download"], "text": "At the very end a personal Secret Santa message appears. It is fixed text written by the person who made this gift. The elf cannot change, preview or rewrite it. The card can be downloaded as an image."},
+    {"id": "not_features", "keywords": ["save", "account", "login", "multiplayer", "friends", "shop", "buy", "score", "leaderboard", "minigame", "level", "points", "share"], "text": "There are NO accounts, saved games, multiplayer, shop, points, levels or minigames. Nothing is stored permanently. Closing the page ends the session."},
+    {"id": "privacy", "keywords": ["privacy", "data", "store", "stored", "private", "safe", "google", "gemini", "logs"], "text": "Names and chats are kept only briefly in memory for the current visit and are never saved permanently. Chat messages are processed by Google's Gemini service, so visitors should not share personal or sensitive information."}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Character archetypes used to ground the generated profiles",
+  "archetypes": [
+    {"theme": "santa", "personality": "jolly, generous, a little bossy", "title_nouns": ["Sleigh Commander", "Cookie Inspector", "Gift Wrangler"], "name_prefixes": ["Jolly", "Merry", "Sir"]},
+    {"theme": "elf", "personality": "mischievous, speedy, secretly very competent", "title_nouns": ["Workshop Menace", "Toy Tinkerer", "Tinsel Trickster"], "name_prefixes": ["Jingle", "Twinkle", "Pip"]},
+    {"theme": "reindeer", "personality": "bold, athletic, dramatic about snacks", "title_nouns": ["Sleigh Sprinter", "Night Flyer", "Carrot Connoisseur"], "name_prefixes": ["Dash", "Blitz", "Comet"]},
+    {"theme": "snowman", "personality": "calm, cool and suspiciously wise", "title_nouns": ["Frozen Philosopher", "Carrot-Nose Captain", "Blizzard Gentleman"], "name_prefixes": ["Frosty", "Flurry", "Sir Snow"]},
+    {"theme": "cozy", "personality": "warm, cuddly, loves hot chocolate", "title_nouns": ["Cocoa Connoisseur", "Blanket Strategist", "Carol Captain"], "name_prefixes": ["Cosy", "Toasty", "Mellow"]},
+    {"theme": "royal", "personality": "dramatic, sparkly, expects applause", "title_nouns": ["Tinsel Monarch", "Glitter Sovereign", "Bauble Baron"], "name_prefixes": ["Lord", "Lady", "Royal"]},
+    {"theme": "chaos", "personality": "unpredictable, too cool for snow", "title_nouns": ["North Pole Fashion Criminal", "Snowball Outlaw", "Shades Specialist"], "name_prefixes": ["Frosty", "Rogue", "Sly"]}
+  ],
+  "entries": [
+    {"id": "chaos_scale", "keywords": ["chaos", "rating", "score", "scale"], "text": "Chaos Rating runs from 0 (angelic) to 100 (the elves have filed a complaint). Mixed themes and many accessories raise it."},
+    {"id": "profile_fields", "keywords": ["profile", "character", "identity", "fields"], "text": "A character profile has: name, title, personality, description, special ability, Christmas destiny and chaos rating."}
+  ]
+}

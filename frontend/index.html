@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Santa's AI Workshop 🎄</title>
+<meta name="description" content="A little Christmas surprise: dress up a character, chat with a cheeky elf and open a special Secret Santa card.">
+<meta name="theme-color" content="#0b1d4d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button id="music-btn" class="music" type="button" aria-pressed="false" aria-label="Turn festive music on" title="Festive music (off)">🔇</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<main>
+  <!-- 1. OPENING / NAME -->
+  <section id="screen-name" class="screen active" aria-labelledby="h-name">
+    <svg class="scene" viewBox="0 0 400 260" aria-hidden="true">
+      <circle cx="320" cy="44" r="22" fill="#fff6c8" opacity=".95"/>
+      <ellipse cx="90" cy="250" rx="210" ry="60" fill="#e8f3ff"/><ellipse cx="320" cy="256" rx="190" ry="56" fill="#f6fbff"/>
+      <!-- tree -->
+      <g transform="translate(70,40)">
+        <polygon points="50,0 10,70 90,70" fill="#1f7a4d"/><polygon points="50,30 0,110 100,110" fill="#23895a"/><polygon points="50,66 -8,150 108,150" fill="#2a9d6a"/>
+        <rect x="44" y="150" width="12" height="22" fill="#5b3a1e"/>
+        <polygon points="50,-14 54,-4 65,-4 56,3 60,13 50,7 40,13 44,3 35,-4 46,-4" fill="#f4c430"/>
+        <g class="bulbs"><circle cx="40" cy="48" r="4" fill="#ff4d6d"/><circle cx="62" cy="62" r="4" fill="#ffd54a"/><circle cx="30" cy="88" r="4" fill="#4dabf7"/><circle cx="70" cy="100" r="4" fill="#ff4d6d"/><circle cx="50" cy="118" r="4" fill="#ffd54a"/><circle cx="20" cy="132" r="4" fill="#4dabf7"/><circle cx="80" cy="136" r="4" fill="#ff4d6d"/></g>
+      </g>
+      <!-- gifts -->
+      <rect x="22" y="196" width="30" height="26" fill="#d62828"/><rect x="34" y="196" width="6" height="26" fill="#f4c430"/>
+      <rect x="150" y="204" width="24" height="20" fill="#3a7bd5"/><rect x="159" y="204" width="6" height="20" fill="#f4c430"/>
+      <!-- elf -->
+      <g class="elf-wave" transform="translate(250,86)">
+        <polygon points="40,-4 18,34 62,34" fill="#2a9d4a"/><circle cx="40" cy="-6" r="5" fill="#f4c430"/>
+        <circle cx="40" cy="48" r="20" fill="#f6c9a0"/><polygon points="18,46 6,38 20,54" fill="#f6c9a0"/><polygon points="62,46 74,38 60,54" fill="#f6c9a0"/>
+        <circle cx="33" cy="46" r="2.6" fill="#222"/><circle cx="47" cy="46" r="2.6" fill="#222"/><path d="M32 56Q40 64 48 56" stroke="#a0453a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <rect x="20" y="68" width="40" height="52" rx="10" fill="#2a9d4a"/><rect x="20" y="96" width="40" height="8" fill="#8b5a2b"/>
+        <g class="arm"><rect x="58" y="70" width="10" height="36" rx="5" fill="#2a9d4a" transform="rotate(-35 62 72)"/><circle cx="74" cy="66" r="6" fill="#f6c9a0"/></g>
+        <rect x="26" y="118" width="12" height="30" fill="#d62828"/><rect x="42" y="118" width="12" height="30" fill="#2a9d4a"/>
+        <ellipse cx="28" cy="150" rx="12" ry="6" fill="#d62828"/><ellipse cx="52" cy="150" rx="12" ry="6" fill="#d62828"/>
+      </g>
+    </svg>
+    <div class="lights" aria-hidden="true"></div>
+    <div class="card">
+      <h1 id="h-name">🎄 Welcome to Santa's AI Workshop!</h1>
+      <p class="sub">Before we begin our Christmas adventure, tell us your name!</p>
+      <form id="name-form" novalidate autocomplete="off">
+        <label for="name-input" class="sr">Your name or nickname</label>
+        <input id="name-input" type="text" maxlength="24" placeholder="Enter your name..." autocomplete="off" autocapitalize="words" enterkeyhint="go">
+        <p id="name-error" class="error" role="alert"></p>
+        <button type="submit" class="btn primary big">LET'S GO! 🎅</button>
+      </form>
+      <p class="tiny">A nickname is perfect. We never ask for anything else.</p>
+    </div>
+  </section>
+
+  <!-- 2. WELCOME -->
+  <section id="screen-welcome" class="screen" aria-live="polite">
+    <div class="card center">
+      <div class="santa-face" aria-hidden="true">🎅</div>
+      <h2 id="welcome-text"></h2>
+      <button id="enter-workshop" class="btn primary big" type="button">Enter Santa's Workshop ➜</button>
+    </div>
+  </section>
+
+  <!-- 3. WORKSHOP -->
+  <section id="screen-workshop" class="screen" aria-label="Santa's workshop character creator">
+    <header class="ws-head"><h2>🛠️ Santa's Workshop</h2><p id="ws-sub" class="sub"></p></header>
+    <div class="ws-grid">
+      <div class="stage-col">
+        <div id="stage" class="stage" aria-live="polite"></div>
+        <div id="elf-bubble" class="bubble" role="status"></div>
+        <div class="controls">
+          <button id="btn-reset" class="btn" type="button">↺ Reset</button>
+          <button id="btn-random" class="btn" type="button">🎲 Random</button>
+          <button id="btn-suggest" class="btn" type="button">💡 Elf, suggest!</button>
+        </div>
+        <button id="btn-finish" class="btn primary big" type="button">✨ Finish My Character</button>
+      </div>
+      <div class="panel-col">
+        <div id="tabs" class="tabs" role="tablist" aria-label="Costume categories"></div>
+        <div id="options" class="options" role="tabpanel"></div>
+        <div class="chat" aria-label="Chat with the elf">
+          <div class="chat-title">🧝 Jingles the Elf <button id="chat-toggle" class="mini" type="button" aria-expanded="true">hide</button></div>
+          <div id="chat-body">
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+            <form id="chat-form" autocomplete="off">
+              <label for="chat-input" class="sr">Message the elf</label>
+              <input id="chat-input" type="text" maxlength="500" placeholder="Ask the elf anything Christmassy...">
+              <button class="btn primary" type="submit">Send</button>
+            </form>
+            <p class="tiny">Chat messages are processed by Google's Gemini AI service. Please don't share personal or sensitive information.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LOADING -->
+  <section id="screen-loading" class="screen">
+    <div class="card center"><div class="spinner" aria-hidden="true">🎁</div><h2>The elves are writing your character's story...</h2><p class="sub" id="loading-sub">Stirring the cocoa and sharpening the pencils</p></div>
+  </section>
+
+  <!-- 5. REVEAL -->
+  <section id="screen-reveal" class="screen" aria-label="Character reveal">
+    <div class="reveal">
+      <div class="spot" aria-hidden="true"></div>
+      <div id="reveal-avatar" class="reveal-avatar"></div>
+      <div class="profile card">
+        <p class="kicker">🎉 You unlocked a new Christmas character!</p>
+        <h2 id="r-name"></h2><p id="r-title" class="title"></p>
+        <dl>
+          <dt>Personality</dt><dd id="r-personality"></dd>
+          <dt>About</dt><dd id="r-description"></dd>
+          <dt>Special ability</dt><dd id="r-ability"></dd>
+          <dt>Christmas destiny</dt><dd id="r-destiny"></dd>
+        </dl>
+        <div class="chaos"><span>Chaos rating</span><div class="bar"><i id="r-bar"></i></div><b id="r-chaos"></b></div>
+        <p id="r-note" class="tiny"></p>
+        <button id="btn-to-greeting" class="btn primary big" type="button">One more surprise... 💌</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GREETING -->
+  <section id="screen-greeting" class="screen" aria-label="Your Secret Santa message">
+    <div class="letter-wrap">
+      <div id="envelope" class="envelope" aria-hidden="true"><div class="flap"></div><div class="heart">❤️</div></div>
+      <article id="letter" class="letter">
+        <div class="letter-tree" aria-hidden="true">🎄</div>
+        <div id="letter-text" class="letter-text"></div>
+        <p id="letter-attrib" class="attrib"></p>
+      </article>
+      <div id="final-controls" class="final-controls">
+        <button id="btn-another" class="btn primary" type="button">🎨 Create Another Character</button>
+        <button id="btn-again" class="btn" type="button">🔁 Play Again</button>
+        <button id="btn-download" class="btn" type="button">⬇️ Download My Christmas Card</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="greeting.js"></script>
+<script src="catalog.js"></script>
+<script src="avatar.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

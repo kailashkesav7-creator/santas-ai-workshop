@@ -1,0 +1,15 @@
+{
+  "title": "Christmas lore (light, well-known, family-friendly facts)",
+  "entries": [
+    {"id": "santa_home", "keywords": ["santa", "north", "pole", "live", "home", "claus"], "text": "In tradition, Santa Claus lives at the North Pole, where his elves make toys in the workshop."},
+    {"id": "reindeer", "keywords": ["reindeer", "rudolph", "sleigh", "dasher", "dancer", "prancer", "vixen", "comet", "cupid", "donner", "blitzen"], "text": "Santa's sleigh is pulled by reindeer: Dasher, Dancer, Prancer, Vixen, Comet, Cupid, Donner and Blitzen, with Rudolph and his famous red nose leading on foggy nights."},
+    {"id": "date", "keywords": ["when", "date", "december", "day", "25", "eve"], "text": "Christmas is celebrated on December 25, with Christmas Eve on December 24."},
+    {"id": "candy_cane", "keywords": ["candy", "cane", "sweets", "treats"], "text": "Candy canes are red-and-white striped peppermint sweets, often hung on Christmas trees."},
+    {"id": "tree", "keywords": ["tree", "decorate", "ornaments", "baubles", "lights", "tinsel"], "text": "Christmas trees are decorated with lights, baubles, tinsel and a star or angel on top."},
+    {"id": "stockings", "keywords": ["stocking", "stockings", "fireplace", "chimney"], "text": "Children hang stockings by the fireplace hoping Santa fills them with small gifts."},
+    {"id": "cookies", "keywords": ["cookies", "milk", "carrots", "snack", "eat"], "text": "A popular tradition is leaving milk and cookies for Santa and carrots for the reindeer."},
+    {"id": "secret_santa", "keywords": ["secret", "santa", "exchange", "gift", "present", "anonymous"], "text": "Secret Santa is a gift exchange where each person is randomly assigned someone to give a gift to, often anonymously."},
+    {"id": "jingle", "keywords": ["jingle", "bells", "song", "carol", "music", "sing"], "text": "Jingle Bells is a classic winter song from the 1850s. The workshop's music button plays a tiny version of it."},
+    {"id": "snowman", "keywords": ["snowman", "frosty", "snow", "build"], "text": "Snowmen are traditionally built from three rolled snowballs, with coal eyes, a carrot nose and a hat."}
+  ]
+}
